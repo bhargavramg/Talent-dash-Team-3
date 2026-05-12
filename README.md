@@ -1,36 +1,156 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TalentDash — Career Intelligence Platform
+
+> **Explore. Compare. Grow.** — The static-first career intelligence platform built for scale.
+
+TalentDash is a programmatic-SEO career platform inspired by Levels.fyi, Glassdoor, AmbitionBox, and Comparably. Built with Next.js 15, Tailwind CSS, and shadcn/ui — designed to scale to millions of pages with minimal infrastructure cost.
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Framework | Next.js 15 (App Router) |
+| Language | TypeScript |
+| Styling | Tailwind CSS v4 |
+| Components | shadcn/ui |
+| Rendering | SSG + ISR (90%+ static) |
+| Deploy | Cloudflare Pages / Vercel |
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+- Node.js 18+
+- npm 9+
+
+### Installation
 
 ```bash
+# Install dependencies
+npm install
+
+# Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit [http://localhost:3000](http://localhost:3000) to see the app.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Production Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/
+│   ├── layout.tsx              # Root layout (Navbar + Footer + SEO)
+│   ├── page.tsx                # Homepage
+│   ├── companies/
+│   │   ├── page.tsx            # Companies listing
+│   │   └── [slug]/page.tsx     # Company profile (SSG)
+│   ├── salaries/page.tsx       # Salary insights
+│   ├── reviews/page.tsx        # Company reviews
+│   ├── interviews/page.tsx     # Interview experiences
+│   ├── sitemap.ts              # Dynamic sitemap
+│   ├── robots.ts               # Robots.txt
+│   └── globals.css             # Design system tokens
+├── components/
+│   ├── ui/                     # shadcn/ui components
+│   ├── Navbar.tsx              # Sticky nav with mobile menu
+│   ├── Footer.tsx              # Multi-column footer
+│   ├── Hero.tsx                # Hero section
+│   ├── SearchBar.tsx           # Tabbed search
+│   ├── StatsCards.tsx          # Animated stat counters
+│   └── FeaturedSections.tsx    # All homepage sections
+└── lib/
+    ├── data.ts                 # Mock data layer
+    └── utils.ts                # shadcn utilities
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Architecture Principles
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **Static-First**: 90%+ of pages are pre-generated at build time
+2. **CDN-First**: Every page is a static HTML file served from edge
+3. **Server Components**: Default rendering mode, minimal client JS
+4. **Mock Data Layer**: `lib/data.ts` is the single source of truth for MVP
+5. **SEO-Optimized**: Every page has metadata, Open Graph, and schema.org markup
 
-## Deploy on Vercel
+## Adding More Static Pages
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Add a new company
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Add company data to `lib/data.ts` in the `companies` array
+2. The company page will be auto-generated via `generateStaticParams()`
+3. Run `npm run build` to regenerate all static pages
+
+### Add a new page type (e.g., /jobs)
+
+1. Create `src/app/jobs/page.tsx`
+2. Add metadata export
+3. Add route to `sitemap.ts`
+4. Add nav link to `Navbar.tsx`
+
+## Deployment
+
+### Cloudflare Pages (Preferred)
+
+```bash
+# Install adapter
+npm install @cloudflare/next-on-pages
+
+# Build for Cloudflare
+npx @cloudflare/next-on-pages
+
+# Deploy via Wrangler
+npx wrangler pages deploy .vercel/output/static
+```
+
+Or connect your GitHub repo to Cloudflare Pages dashboard for automatic deploys.
+
+### Vercel
+
+```bash
+# Install Vercel CLI
+npm i -g vercel
+
+# Deploy
+vercel
+```
+
+Or connect your GitHub repo to Vercel for automatic deploys.
+
+## Next Steps (Post-MVP)
+
+### Database & ORM
+- Add Prisma with Neon (serverless Postgres)
+- Migrate mock data to database
+- Use ISR with `revalidate` for dynamic content
+
+### Background Jobs
+- Set up Inngest or Trigger.dev for:
+  - Data ingestion pipelines
+  - Salary data normalization
+  - Review moderation
+
+### Auth
+- Add NextAuth.js with Google/GitHub providers
+- User profiles, saved companies, salary submissions
+
+### Real-Time Features
+- Salary submission forms
+- Review writing flow
+- Interview experience sharing
+
+### Analytics
+- PostHog or Plausible for privacy-first analytics
+- Search analytics for trending queries
+
+## License
+
+MIT
+
+---
+
+Built with ❤️ by the TalentDash team.
